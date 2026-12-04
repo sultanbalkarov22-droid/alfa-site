@@ -384,3 +384,38 @@
 .legal-footer .legal-identity span:last-child{font-size:.71rem}
 @media(max-width:980px){.legal-footer{grid-template-columns:1.25fr 1fr}.legal-links{grid-column:1/-1;flex-direction:row!important;flex-wrap:wrap;column-gap:24px!important}}
 @media(max-width:640px){.legal-footer{grid-template-columns:1fr;gap:13px;font-size:.75rem;padding:16px 0}.legal-links{grid-column:1;flex-direction:column!important;row-gap:5px!important}.legal-footer strong{font-size:.8rem}.legal-footer .legal-identity span:last-child{font-size:.7rem}.contact-finale .contact-details{padding-bottom:18px}}
+
+/* V9 — photograph frames follow intrinsic image proportions. No crop,
+   letterboxing or fixed-height padding on product, award and work photos. */
+.gallery{align-items:start}
+.work-card{align-self:start;display:block;width:100%;height:auto}
+.work-card-photo,.award-photo,.catalog-preview-image,.catalog-preview-image[data-format],
+.catalog-mobile-preview img,.catalog-mobile-preview[data-format] img,.about-story-card img{
+  aspect-ratio:auto;height:auto;max-height:none;background:transparent;
+}
+.work-card-photo img,.award-photo img,.catalog-preview-image img,.catalog-preview-image[data-format] img,
+.catalog-mobile-preview img,.catalog-mobile-preview[data-format] img,.about-story-card img{
+  display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;background:transparent;
+}
+.catalog-preview-image:has(.catalog-photo-placeholder:not([hidden])){min-height:180px;background:#211f1f}
+.catalog-preview-image .catalog-photo-placeholder:not([hidden]){min-height:180px}
+.catalog-preview-image img[hidden]{display:none}
+.catalog-mobile-preview{height:auto}
+.about-story-card{padding:0;border:none;overflow:hidden;width:clamp(205px,19vw,285px)}
+.about-story-card img{border-radius:0}
+.about-card-copy{padding:13px 15px}
+.feature-card{min-height:0;align-items:start}
+.feature-card-image{display:block;min-height:0;height:auto;background:transparent}
+.feature-card-image img{position:static;inset:auto;display:block;width:100%;height:auto;object-fit:contain;background:transparent;object-position:center}
+.feature-card-copy{align-self:center}
+.work-dialog{width:max-content;max-width:94vw;max-height:92dvh}
+.work-dialog[open]{grid-template-columns:minmax(0,auto) minmax(210px,310px);align-items:start}
+.work-dialog>img{display:block;align-self:start;justify-self:start;width:auto;height:auto;min-height:0;max-width:min(54vw,720px);max-height:min(80dvh,800px);background:transparent;object-fit:contain}
+.work-dialog-info{align-self:center}
+@media (max-width:720px){
+  .work-dialog{width:min(92vw,480px)}
+  .work-dialog[open]{grid-template-columns:minmax(0,1fr)}
+  .work-dialog>img{width:100%;height:auto;max-width:100%;max-height:none}
+}
+@media(max-width:640px){.about-story-card{width:min(100%,225px)}}
+@media(max-width:560px){.feature-card{grid-template-columns:minmax(0,1fr)}.feature-card-copy{padding:19px 18px}.feature-card-image img{width:100%;height:auto}}
