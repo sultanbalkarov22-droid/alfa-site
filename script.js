@@ -36,17 +36,21 @@ const works = [
  {id:'22',title:'Вымпел с гербом и вышивкой',category:'gift'},
  {id:'31',title:'Печатные материалы для конференции',category:'poly'},
  {id:'32',title:'Ролл-ап MissMira',category:'ad'},
- {id:'33',title:'Ролл-ап BALA HARA',category:'ad'}
+ {id:'33',title:'Ролл-ап BALA HARA',category:'ad'},
+ {id:'39',title:'Приглашения с золотистым оформлением',category:'poly'},
+ {id:'40',title:'Фирменный подарочный набор в упаковке',category:'gift'},
+ {id:'41',title:'Образец цветной печати',category:'poly'}
 ];
 // Original portfolio photographs remain unmodified; HD copies preserve the full frame.
 const restoredWorks=new Set(["03","04","05","07","09","10","13","15","16","17","20","22","32","33"]);
+const sourceQualityWorks=new Set(["02","03","04","39","40","41"]);
 const retouchedWorks=new Set(['01','12','14','23','26','27','29','37','38']);
-const originalFiles={'01':'jpg','12':'jpg','14':'jpg','23':'jpg','26':'jpg','27':'jpg','29':'jpg','37':'png','38':'jpg'};
+const originalFiles={'01':'webp','12':'jpg','14':'jpg','23':'jpg','26':'jpg','27':'jpg','29':'jpg','37':'png','38':'jpg'};
 function originalPath(id){return './media/original/work-'+id+'.'+originalFiles[id]}
-const imageWidths={"10":[600,1200],"11":[705,1240],"12":[704,941],"13":[451,902],"14":[704,941],"15":[600,1200],"16":[600,1200],"17":[600,1200],"18":[705,1240],"19":[705,1240],"20":[451,902],"21":[705,1240],"22":[451,902],"23":[937,1086],"24":[705,1240],"25":[703,1238],"26":[703,941],"27":[900,1086],"28":[938,1650],"29":[937,1086],"30":[705,1240],"31":[705,1240],"32":[450,900],"33":[450,900],"34":[703,1238],"35":[938,1650],"36":[938,1650],"37":[1100,1536],"38":[704,941],"01":[1000,1122],"06":[705,1240],"08":[938,1650],"02":[704,1239],"03":[600,1200],"04":[600,1200],"05":[600,1200],"07":[451,902],"09":[600,1200]};
-const imageDimensions={"10":[1200,1600],"11":[1240,2200],"12":[941,1670],"13":[902,1600],"14":[941,1670],"15":[1200,1600],"16":[1200,1600],"17":[1200,1600],"18":[1240,2200],"19":[1240,2200],"20":[902,1600],"21":[1240,2200],"22":[902,1600],"23":[1086,1448],"24":[1240,2200],"25":[1238,2200],"26":[941,1672],"27":[1086,1448],"28":[1650,2200],"29":[1086,1448],"30":[1240,2200],"31":[1240,2200],"32":[900,1600],"33":[900,1600],"34":[1238,2200],"35":[1650,2200],"36":[1650,2200],"37":[1536,1024],"38":[941,1671],"01":[1122,1402],"02":[1239,2200],"06":[1240,2200],"08":[1650,2200],"03":[1200,1600],"04":[1200,1584],"05":[1200,1600],"07":[902,1600],"09":[1200,674]};
+const imageWidths={"10":[600,1200],"11":[705,1240],"12":[704,941],"13":[451,902],"14":[704,941],"15":[600,1200],"16":[600,1200],"17":[600,1200],"18":[705,1240],"19":[705,1240],"20":[451,902],"21":[705,1240],"22":[451,902],"23":[937,1086],"24":[705,1240],"25":[703,1238],"26":[703,941],"27":[900,1086],"28":[938,1650],"29":[937,1086],"30":[705,1240],"31":[705,1240],"32":[450,900],"33":[450,900],"34":[703,1238],"35":[938,1650],"36":[938,1650],"37":[1100,1536],"38":[704,941],"39":[960,960],"40":[1280,1280],"41":[720,720],"01":[1000,1122],"06":[705,1240],"08":[938,1650],"02":[721,721],"03":[960,960],"04":[970,970],"05":[600,1200],"07":[451,902],"09":[600,1200]};
+const imageDimensions={"10":[1200,1600],"11":[1240,2200],"12":[941,1670],"13":[902,1600],"14":[941,1670],"15":[1200,1600],"16":[1200,1600],"17":[1200,1600],"18":[1240,2200],"19":[1240,2200],"20":[902,1600],"21":[1240,2200],"22":[902,1600],"23":[1086,1448],"24":[1240,2200],"25":[1238,2200],"26":[941,1672],"27":[1086,1448],"28":[1650,2200],"29":[1086,1448],"30":[1240,2200],"31":[1240,2200],"32":[900,1600],"33":[900,1600],"34":[1238,2200],"35":[1650,2200],"36":[1650,2200],"37":[1536,1024],"38":[941,1671],"39":[960,1280],"40":[1280,1280],"41":[720,1280],"01":[1122,1402],"02":[721,1280],"06":[1240,2200],"08":[1650,2200],"03":[960,1280],"04":[970,1280],"05":[1200,1600],"07":[902,1600],"09":[1200,674]};
 function setPhotoDimensions(image,id,catalog=false){const dimensions=catalog&&catalogLandscape[id]?[1536,1024]:imageDimensions[id];if(dimensions){image.width=dimensions[0];image.height=dimensions[1];}}
-function workPhotoPath(id,hd=false){if(!hd&&restoredWorks.has(id))return './assets/work-'+id+'.jpg';return './media/'+(hd?'hd/':'')+'work-'+id+'.webp'+(id==='27'?'?v=13':['01','29'].includes(id)?'?v=6':id==='23'?'?v=5':retouchedWorks.has(id)?'?v=4':'')}
+function workPhotoPath(id,hd=false){if(sourceQualityWorks.has(id))return './media/hd/work-'+id+'.webp?v=15';if(!hd&&restoredWorks.has(id))return './assets/work-'+id+'.jpg';return './media/'+(hd?'hd/':'')+'work-'+id+'.webp'+(id==='27'?'?v=13':['01','29'].includes(id)?'?v=6':id==='23'?'?v=5':retouchedWorks.has(id)?'?v=4':'')}
 function workSources(id){const [w,hd]=imageWidths[id];return w===hd?`${workPhotoPath(id,true)} ${hd}w`:`${workPhotoPath(id)} ${w}w, ${workPhotoPath(id,true)} ${hd}w`}
 // Separate full-frame landscape photography for products requiring a wider composition.
 const catalogLandscape={"01":[1100,1536],"12":[1100,1536],"23":[1100,1536],"29":[1100,1536],"plotter":[1100,1536]};
@@ -55,7 +59,7 @@ function catalogSources(id){if(!catalogLandscape[id])return workSources(id);cons
 const categories = {poly:'Полиграфия',brand:'Брендирование',gift:'Сувениры и награды',ad:'Таблички и реклама'};
 const orderCategory = {poly:'Полиграфия',brand:'Брендирование',gift:'Сувениры и награды',ad:'Реклама и интерьер'};
 const gallery=document.querySelector('#gallery'), more=document.querySelector('#more-works'), count=document.querySelector('#gallery-count');
-const pageSize=()=>window.matchMedia('(min-width:1200px)').matches?8:6;
+const pageSize=()=>works.length;
 let filter='all',shown=pageSize();
 function renderGallery(){
  const items=works.filter(w=>filter==='all'||w.category===filter);
@@ -63,7 +67,7 @@ function renderGallery(){
  items.slice(0,shown).forEach(w=>{
    const b=document.createElement('button');b.type='button';b.className='work-card';b.setAttribute('aria-label','Открыть: '+w.title);
    const imgBox=document.createElement('div');imgBox.className='work-card-photo';
-   const image=document.createElement('img');setPhotoDimensions(image,w.id);image.src=workPhotoPath(w.id);image.srcset=workSources(w.id);image.sizes='(max-width:720px) 46vw, (max-width:1199px) 29vw, (max-width:1600px) 23vw, 380px';image.decoding='async';image.alt=w.title;image.loading='lazy';
+   const image=document.createElement('img');setPhotoDimensions(image,w.id);image.src=workPhotoPath(w.id,true);image.decoding='async';image.alt=w.title;image.loading='lazy';
    const zoom=document.createElement('span');zoom.className='work-zoom';zoom.setAttribute('aria-hidden','true');zoom.textContent='+';
    imgBox.append(image,zoom);
    const caption=document.createElement('div');caption.className='work-caption';
