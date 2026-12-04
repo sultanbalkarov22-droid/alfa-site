@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import xml.etree.ElementTree as ET
 import json
+import subprocess
 
 root = Path(__file__).resolve().parents[1]
 # Optional explicit path supports checking the deployment before copying files.
@@ -56,7 +57,7 @@ class Check(HTMLParser):
             for data in self.jsonld:
                 json.loads(data)
 
-for file in [root/'index.html',root/'privacy.html']:
+for file in [root/name for name in ('index.html','privacy.html','operator.html','terms.html','cookies.html')]:
     html=file.read_text(encoding='utf-8')
     p=Check()
     p.feed(html)
@@ -66,7 +67,14 @@ js=(root/'script.js').read_text(encoding='utf-8')
 assert 'https://wa.me/79674257979' in index
 assert '?text=' not in index+js
 assert 'privacy.html' in index
-assert 'ОГРНИП 314072534200036' in index
+assert all(x not in index for x in ('071300879903','314072534200036','Балкаров Алим Валерьевич'))
+operator=(root/'operator.html').read_text(encoding='utf-8')
+assert all(x in operator for x in ('071300879903','314072534200036','Балкаров Алим Валерьевич'))
+assert all('./'+x in index for x in ('operator.html','terms.html','privacy.html','cookies.html','cookie.js','cookie.css'))
+cookie=(root/'cookie.js').read_text(encoding='utf-8')
+assert all(x not in cookie for x in ('document.cookie','fetch(','XMLHttpRequest','sendBeacon'))
+assert 'alfa_privacy_notice_v1' in cookie and 'alfa_privacy_notice_v1' in (root/'cookies.html').read_text(encoding='utf-8')
+subprocess.run(['node',str(root/'tests/check_cookie.js')],cwd=root,check=True)
 assert 'sitemap.xml' in (root/'robots.txt').read_text(encoding='utf-8')
 ET.parse(root/'sitemap.xml')
 print('HTML, resources, links, privacy, WhatsApp and sitemap: passed')

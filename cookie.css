@@ -1,0 +1,20 @@
+/* Only the legal footer and cookie notice. */
+.legal-footer{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.legal-footer .legal-links{grid-column:auto;display:flex;flex-direction:row!important;flex-wrap:wrap;gap:5px 18px!important;align-content:flex-start;align-items:flex-start}
+.legal-settings{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.legal-settings:hover{color:#fff}
+.legal-settings:focus-visible,.cookie-notice :focus-visible{outline:2px solid #d21d31;outline-offset:3px}
+.cookie-notice[hidden],.legal-settings[hidden]{display:none!important}
+.cookie-notice{position:fixed;z-index:90;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:min(440px,calc(100% - 44px));max-height:calc(100vh - 44px);max-height:calc(100dvh - 44px);overflow:auto;background:#f6f5f1;color:#171717;border:1px solid #dad7d1;border-radius:20px;box-shadow:0 12px 44px #0003;padding:22px;font:inherit;text-align:left}
+.cookie-heading{display:flex;align-items:flex-start;gap:10px}
+.cookie-pin{width:9px;height:9px;border-radius:50%;background:#c7192a;flex:none;margin-top:8px}
+.cookie-notice h2{color:#171717;font-size:1.04rem;line-height:1.3;letter-spacing:-.02em;margin:0;font-weight:800}
+.cookie-notice p{font-size:.84rem;line-height:1.55;color:#454545;margin:9px 0 11px}
+.cookie-docs{display:flex;flex-wrap:wrap;gap:9px 18px;margin:0 0 17px;font-size:.78rem}
+.cookie-docs a{color:#333;text-decoration:underline;text-underline-offset:3px}
+.cookie-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cookie-actions button{flex:1 1 124px;font:inherit;font-weight:750;font-size:.84rem;line-height:1.2;padding:11px 15px;min-height:44px;border-radius:999px;cursor:pointer;border:1px solid #c8c4bc;background:transparent;color:#171717}
+.cookie-actions #cookie-ack{background:#bb1628;color:#fff;border-color:#bb1628}
+.cookie-actions #cookie-ack:hover{background:#a31424}
+.cookie-actions #cookie-dismiss:hover{background:#e8e5df}
+@media(max-width:640px){.legal-footer{grid-template-columns:1fr}.legal-footer .legal-links{gap:7px 16px!important}.cookie-notice{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,calc(env(safe-area-inset-bottom) + 8px));width:auto;max-height:calc(100dvh - 32px);padding:17px;border-radius:16px}.cookie-notice p{font-size:.83rem}.cookie-actions button{padding-inline:10px}}
