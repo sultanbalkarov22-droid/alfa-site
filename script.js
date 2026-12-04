@@ -64,10 +64,11 @@ let filter='all',shown=pageSize();
 function renderGallery(){
  const items=works.filter(w=>filter==='all'||w.category===filter);
  gallery.replaceChildren();
- items.slice(0,shown).forEach(w=>{
+ items.slice(0,shown).forEach((w,index)=>{
    const b=document.createElement('button');b.type='button';b.className='work-card';b.setAttribute('aria-label','Открыть: '+w.title);
    const imgBox=document.createElement('div');imgBox.className='work-card-photo';
-   const image=document.createElement('img');setPhotoDimensions(image,w.id);image.src=workPhotoPath(w.id,true);image.decoding='async';image.alt=w.title;image.loading='lazy';
+   const image=document.createElement('img');setPhotoDimensions(image,w.id);image.src=workPhotoPath(w.id,true);image.srcset=workSources(w.id);image.sizes='(max-width:720px) 46vw, (max-width:1100px) 30vw, 28vw';image.decoding='async';image.alt=w.title;image.loading='eager';image.fetchPriority=index<4?'high':'auto';
+   image.addEventListener('error',()=>{if(image.dataset.fallbackTried)return;image.dataset.fallbackTried='true';image.removeAttribute('srcset');image.src=restoredWorks.has(w.id)?'./assets/work-'+w.id+'.jpg':'./media/work-'+w.id+'.webp'});
    const zoom=document.createElement('span');zoom.className='work-zoom';zoom.setAttribute('aria-hidden','true');zoom.textContent='+';
    imgBox.append(image,zoom);
    const caption=document.createElement('div');caption.className='work-caption';
