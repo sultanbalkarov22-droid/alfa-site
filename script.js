@@ -73,7 +73,7 @@ function updateCatalogPreview(button){
  const wrap=document.getElementById('catalog-preview-image');wrap.dataset.format=button.dataset.format||'square';
  document.querySelectorAll('.catalog-mobile-preview').forEach(el=>el.remove());
  if(!id){catalogPhoto.hidden=true;catalogPlaceholder.hidden=false;previewCaption.textContent='Уточним подходящий материал и исполнение';return}
- const caption=button.dataset.caption+(button.dataset.credit?' · '+button.dataset.credit:' · пример работы');
+ const caption=button.dataset.caption+(button.dataset.credit?'':' · пример работы');
  previewCaption.textContent=caption;catalogPhoto.alt=button.dataset.caption;
  catalogPlaceholder.hidden=true;catalogPhoto.hidden=false;catalogPhoto.classList.add('is-changing');
  const src=catalogPath(id),srcset=catalogSources(id);
