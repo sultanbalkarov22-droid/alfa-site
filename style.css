@@ -419,3 +419,8 @@
 }
 @media(max-width:640px){.about-story-card{width:min(100%,225px)}}
 @media(max-width:560px){.feature-card{grid-template-columns:minmax(0,1fr)}.feature-card-copy{padding:19px 18px}.feature-card-image img{width:100%;height:auto}}
+
+/* V10 — one-click access to the full Yandex Maps review list. */
+.award-reviews{display:inline-flex;align-items:center;gap:12px;margin-top:8px;font-size:.86rem}
+.award-reviews span,.nav-reviews span{font-size:.92em}
+@media(min-width:721px) and (max-width:950px){.header-hero .nav{gap:clamp(10px,1.3vw,16px)}.header-hero .nav a{font-size:.78rem}}

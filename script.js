@@ -32,8 +32,8 @@ function setPhotoDimensions(image,id,catalog=false){const dimensions=catalog&&ca
 function workPhotoPath(id,hd=false){return './media/'+(hd?'hd/':'')+'work-'+id+'.webp'+(['01','29'].includes(id)?'?v=6':id==='23'?'?v=5':retouchedWorks.has(id)?'?v=4':'')}
 function workSources(id){const [w,hd]=imageWidths[id];return w===hd?`${workPhotoPath(id,true)} ${hd}w`:`${workPhotoPath(id)} ${w}w, ${workPhotoPath(id,true)} ${hd}w`}
 // Separate full-frame landscape photography for products requiring a wider composition.
-const catalogLandscape={"01":[1100,1536],"12":[1100,1536],"23":[1100,1536],"29":[1100,1536]};
-function catalogPath(id,hd=false){return catalogLandscape[id]?'./media/'+(hd?'hd/':'')+'catalog-'+id+'.webp?v='+(['01','29'].includes(id)?6:5):workPhotoPath(id,hd)}
+const catalogLandscape={"01":[1100,1536],"12":[1100,1536],"23":[1100,1536],"29":[1100,1536],"plotter":[1100,1536]};
+function catalogPath(id,hd=false){return catalogLandscape[id]?'./media/'+(hd?'hd/':'')+'catalog-'+id+'.webp?v='+(id==='plotter'?10:['01','29'].includes(id)?6:5):workPhotoPath(id,hd)}
 function catalogSources(id){if(!catalogLandscape[id])return workSources(id);const [w,hd]=catalogLandscape[id];return w===hd?`${catalogPath(id,true)} ${hd}w`:`${catalogPath(id)} ${w}w, ${catalogPath(id,true)} ${hd}w`}
 const categories = {poly:'Полиграфия',brand:'Брендирование',gift:'Сувениры и награды',ad:'Таблички и реклама'};
 const orderCategory = {poly:'Полиграфия',brand:'Брендирование',gift:'Сувениры и награды',ad:'Реклама и интерьер'};
