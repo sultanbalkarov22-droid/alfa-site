@@ -51,7 +51,7 @@
 .alfa-reviews-shown .alfa-reviews-head>div:first-child{animation:alfa-reviews-title-in .75s cubic-bezier(.17,.8,.2,1) .22s both}
 .alfa-reviews-shown .alfa-reviews-head .alfa-review-controls{animation:alfa-reviews-title-in .65s ease .42s both}
 .alfa-reviews .alfa-review-card{opacity:0;transform:translate3d(0,75px,0) scale(.94);transition:border-color .2s,box-shadow .25s;will-change:transform,opacity}
-.alfa-reviews-shown .alfa-review-card{animation:alfa-review-pop .85s cubic-bezier(.17,.84,.21,1) both;animation-delay:calc(.66s + var(--review-i,0)*110ms)}
+.alfa-reviews-shown .alfa-review-card{animation:alfa-review-pop .85s cubic-bezier(.17,.84,.21,1) both;animation-delay:calc(.66s + var(--review-delay,0ms))}
 .alfa-reviews-shown .alfa-review-card:nth-child(2),.alfa-reviews-shown .alfa-review-card:nth-child(3){transition-delay:0ms}
 .alfa-reviews .alfa-review-card:hover{box-shadow:0 12px 35px #0007;border-color:#e5233299}
 .alfa-review-rating{display:flex;align-items:center;gap:3px;color:#ffbd42;margin-left:auto;white-space:nowrap;letter-spacing:1px;font-size:1.04rem;line-height:1}
