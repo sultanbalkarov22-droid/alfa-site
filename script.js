@@ -1,45 +1,244 @@
 const works = [
- {id:'27',title:'Презентационные папки',category:'poly'},
- {id:'18',title:'Футболка с принтом',category:'brand'},
- {id:'14',title:'Кубки и медали',category:'gift'},
- {id:'26',title:'Меню ресторана',category:'poly'},
- {id:'02',title:'Таблички с QR-кодом',category:'ad'},
- {id:'01',title:'Подарочный набор',category:'gift'},
- {id:'30',title:'Визитная карточка',category:'poly'},
- {id:'35',title:'Фирменные фартуки',category:'brand'},
- {id:'36',title:'Машинная вышивка',category:'brand'},
- {id:'08',title:'Именные бейджи',category:'ad'},
- {id:'24',title:'Рекламные буклеты',category:'poly'},
- {id:'12',title:'Акриловая награда',category:'gift'},
- {id:'23',title:'Изделие с гравировкой',category:'gift'},
- {id:'25',title:'Подарочный сертификат',category:'poly'},
- {id:'21',title:'Ручки с логотипом',category:'brand'},
- {id:'06',title:'Настольная табличка',category:'ad'},
- {id:'11',title:'Ежедневник с гравировкой',category:'gift'},
- {id:'28',title:'Печатные карточки',category:'poly'},
- {id:'19',title:'Футболка с принтом',category:'brand'},
- {id:'29',title:'Блокнот и ручка',category:'poly'},
- {id:'34',title:'Корпоративные подарки',category:'gift'},
- {id:'37',title:'Интерьерные панели',category:'ad'},
- {id:'38',title:'Ролл-ап для конференции',category:'ad'},
- {id:'03',title:'Карточка косметолога',category:'poly'},
- {id:'04',title:'Комплект карточек и упаковки',category:'poly'},
- {id:'05',title:'Изделие из дерева с лазерной гравировкой',category:'gift'},
- {id:'07',title:'Ролл-ап для конференции',category:'ad'},
- {id:'09',title:'Деревянная настенная ключница',category:'gift'},
- {id:'10',title:'Сувенирная награда из акрила и дерева',category:'gift'},
- {id:'13',title:'Кубок жилого комплекса «Квартал»',category:'gift'},
- {id:'15',title:'Кубок по теннису',category:'gift'},
- {id:'16',title:'Комплект спортивных наград',category:'gift'},
- {id:'17',title:'Медали для теннисного турнира',category:'gift'},
- {id:'20',title:'Спортивные вымпелы',category:'gift'},
- {id:'22',title:'Вымпел с гербом и вышивкой',category:'gift'},
- {id:'31',title:'Печатные материалы для конференции',category:'poly'},
- {id:'32',title:'Ролл-ап MissMira',category:'ad'},
- {id:'33',title:'Ролл-ап BALA HARA',category:'ad'},
- {id:'39',title:'Приглашения с золотистым оформлением',category:'poly'},
- {id:'40',title:'Фирменный подарочный набор в упаковке',category:'gift'},
- {id:'41',title:'Образец цветной печати',category:'poly'}
+ {
+  "id": "5198",
+  "title": "Медали для настольного тенниса",
+  "category": "gift"
+ },
+ {
+  "id": "5199",
+  "title": "Визитки «Структура»",
+  "category": "poly"
+ },
+ {
+  "id": "5200",
+  "title": "Фигурные открытки «МАМА»",
+  "category": "poly"
+ },
+ {
+  "id": "5201",
+  "title": "Пакет ELBRUS CUP",
+  "category": "pack"
+ },
+ {
+  "id": "5202",
+  "title": "Наградная плакетка",
+  "category": "gift"
+ },
+ {
+  "id": "5228",
+  "title": "QR-табличка BUKA",
+  "category": "sign"
+ },
+ {
+  "id": "5229",
+  "title": "QR-табличка PEAK",
+  "category": "sign"
+ },
+ {
+  "id": "5230",
+  "title": "Ежедневник с гербом",
+  "category": "gift"
+ },
+ {
+  "id": "5234",
+  "title": "Фирменный конверт STYLEMEN’S",
+  "category": "pack"
+ },
+ {
+  "id": "5235",
+  "title": "Акриловая визитница MIRAI",
+  "category": "sign"
+ },
+ {
+  "id": "5236",
+  "title": "Сертификаты «Происхождение»",
+  "category": "poly"
+ },
+ {
+  "id": "5237",
+  "title": "QR-табличка для кофейни",
+  "category": "sign"
+ },
+ {
+  "id": "5238",
+  "title": "Деревянный подарочный футляр",
+  "category": "gift"
+ },
+ {
+  "id": "5239",
+  "title": "Вышивка PANORAMA",
+  "category": "brand"
+ },
+ {
+  "id": "5240",
+  "title": "Вывеска SINDIKA PLUS",
+  "category": "ad"
+ },
+ {
+  "id": "5241",
+  "title": "Табличка для отзывов",
+  "category": "sign"
+ },
+ {
+  "id": "5242",
+  "title": "Пауэрбанк «Мой бизнес»",
+  "category": "gift"
+ },
+ {
+  "id": "5243",
+  "title": "Красный фирменный ежедневник",
+  "category": "gift"
+ },
+ {
+  "id": "nfc-black",
+  "title": "Чёрная NFC-табличка",
+  "category": "sign"
+ },
+ {
+  "id": "nfc-white",
+  "title": "Белая NFC-табличка",
+  "category": "sign"
+ },
+ {
+  "id": "27",
+  "title": "Презентационные папки",
+  "category": "poly"
+ },
+ {
+  "id": "18",
+  "title": "Футболка с принтом",
+  "category": "brand"
+ },
+ {
+  "id": "14",
+  "title": "Кубки и медали",
+  "category": "gift"
+ },
+ {
+  "id": "26",
+  "title": "Меню ресторана",
+  "category": "poly"
+ },
+ {
+  "id": "02",
+  "title": "Таблички с QR-кодом",
+  "category": "sign"
+ },
+ {
+  "id": "01",
+  "title": "Подарочный набор",
+  "category": "gift"
+ },
+ {
+  "id": "30",
+  "title": "Визитная карточка",
+  "category": "poly"
+ },
+ {
+  "id": "35",
+  "title": "Фирменные фартуки",
+  "category": "brand"
+ },
+ {
+  "id": "36",
+  "title": "Машинная вышивка",
+  "category": "brand"
+ },
+ {
+  "id": "08",
+  "title": "Именные бейджи",
+  "category": "sign"
+ },
+ {
+  "id": "24",
+  "title": "Рекламные буклеты",
+  "category": "poly"
+ },
+ {
+  "id": "12",
+  "title": "Акриловая награда",
+  "category": "gift"
+ },
+ {
+  "id": "23",
+  "title": "Изделие с гравировкой",
+  "category": "gift"
+ },
+ {
+  "id": "25",
+  "title": "Подарочный сертификат",
+  "category": "poly"
+ },
+ {
+  "id": "21",
+  "title": "Ручки с логотипом",
+  "category": "gift"
+ },
+ {
+  "id": "06",
+  "title": "Настольная табличка",
+  "category": "sign"
+ },
+ {
+  "id": "11",
+  "title": "Ежедневник с гравировкой",
+  "category": "gift"
+ },
+ {
+  "id": "28",
+  "title": "Печатные карточки",
+  "category": "poly"
+ },
+ {
+  "id": "29",
+  "title": "Блокнот и ручка",
+  "category": "gift"
+ },
+ {
+  "id": "34",
+  "title": "Корпоративные подарки",
+  "category": "gift"
+ },
+ {
+  "id": "37",
+  "title": "Интерьерные панели",
+  "category": "ad"
+ },
+ {
+  "id": "38",
+  "title": "Ролл-ап для конференции",
+  "category": "ad"
+ },
+ {
+  "id": "09",
+  "title": "Деревянная настенная ключница",
+  "category": "gift"
+ },
+ {
+  "id": "10",
+  "title": "Сувенирная награда из акрила и дерева",
+  "category": "gift"
+ },
+ {
+  "id": "15",
+  "title": "Кубок по теннису",
+  "category": "gift"
+ },
+ {
+  "id": "20",
+  "title": "Спортивные вымпелы",
+  "category": "brand"
+ },
+ {
+  "id": "22",
+  "title": "Вымпел с гербом и вышивкой",
+  "category": "brand"
+ },
+ {
+  "id": "39",
+  "title": "Приглашения с золотистым оформлением",
+  "category": "poly"
+ }
 ];
 // Original portfolio photographs remain unmodified; HD copies preserve the full frame.
 const restoredWorks=new Set(["03","04","05","07","09","10","13","15","16","17","20","22","32","33"]);
@@ -47,20 +246,20 @@ const sourceQualityWorks=new Set(["02","03","04","39","40","41"]);
 const retouchedWorks=new Set(['01','12','14','23','24','26','27','29','30','37','38']);
 const originalFiles={'01':'webp','12':'jpg','14':'jpg','23':'jpg','24':'webp','26':'jpg','27':'jpg','29':'jpg','30':'webp','37':'png','38':'jpg'};
 function originalPath(id){return './media/original/work-'+id+'.'+originalFiles[id]}
-const imageWidths={"01":[800,1122],"02":[721,721],"03":[800,960],"04":[800,970],"05":[800,1200],"06":[800,1240],"07":[800,902],"08":[800,1650],"09":[800,1200],"10":[800,1200],"11":[800,1240],"12":[800,941],"13":[800,902],"14":[800,941],"15":[800,1200],"16":[800,1200],"17":[800,1200],"18":[800,1240],"19":[800,1240],"20":[800,902],"21":[800,1240],"22":[800,902],"23":[800,1086],"24":[800,1240],"25":[800,1238],"26":[800,941],"27":[800,1086],"28":[800,1650],"29":[800,1086],"30":[800,1240],"31":[800,1240],"32":[800,900],"33":[800,900],"34":[800,1238],"35":[800,1650],"36":[800,1650],"37":[800,1536],"38":[800,941],"39":[800,960],"40":[800,1280],"41":[720,720]};
-const imageDimensions={"01":[1122,1402],"02":[721,1280],"03":[960,1280],"04":[970,1280],"05":[1200,1600],"06":[1240,2200],"07":[902,1600],"08":[1650,2200],"09":[1200,674],"10":[1200,1600],"11":[1240,2200],"12":[941,1670],"13":[902,1600],"14":[941,1670],"15":[1200,1600],"16":[1200,1600],"17":[1200,1600],"18":[1240,2200],"19":[1240,2200],"20":[902,1600],"21":[1240,2200],"22":[902,1600],"23":[1086,1448],"24":[1240,2200],"25":[1238,2200],"26":[941,1672],"27":[1086,1448],"28":[1650,2200],"29":[1086,1448],"30":[1240,2200],"31":[1240,2200],"32":[900,1600],"33":[900,1600],"34":[1238,2200],"35":[1650,2200],"36":[1650,2200],"37":[1536,1024],"38":[941,1671],"39":[960,1280],"40":[1280,1280],"41":[720,1280]};
+const imageWidths={"01":[800,1122],"02":[721,721],"03":[800,960],"04":[800,970],"05":[800,1200],"06":[800,1240],"07":[800,902],"08":[800,1650],"09":[800,1200],"10":[800,1200],"11":[800,1240],"12":[800,941],"13":[800,902],"14":[800,941],"15":[800,1200],"16":[800,1200],"17":[800,1200],"18":[800,1240],"19":[800,1240],"20":[800,902],"21":[800,1240],"22":[800,902],"23":[800,1086],"24":[800,1240],"25":[800,1238],"26":[800,941],"27":[800,1086],"28":[800,1650],"29":[800,1086],"30":[800,1240],"31":[800,1240],"32":[800,900],"33":[800,900],"34":[800,1238],"35":[800,1650],"36":[800,1650],"37":[800,1536],"38":[800,941],"39":[800,960],"40":[800,1280],"41":[720,720],"5198":[603,1157],"5199":[603,1157],"5200":[603,1157],"5201":[603,1157],"5202":[603,1157],"5228":[450,864],"5229":[450,864],"5230":[603,1157],"5234":[603,1157],"5235":[603,1157],"5236":[603,1157],"5237":[603,1157],"5238":[603,1157],"5239":[600,1152],"5240":[800,1536],"5241":[451,865],"5242":[451,865],"5243":[451,865],"nfc-black":[619,1125],"nfc-white":[619,1125]};
+const imageDimensions={"01":[1122,1402],"02":[721,1280],"03":[960,1280],"04":[970,1280],"05":[1200,1600],"06":[1240,2200],"07":[902,1600],"08":[1650,2200],"09":[1200,674],"10":[1200,1600],"11":[1240,2200],"12":[941,1670],"13":[902,1600],"14":[941,1670],"15":[1200,1600],"16":[1200,1600],"17":[1200,1600],"18":[1240,2200],"19":[1240,2200],"20":[902,1600],"21":[1240,2200],"22":[902,1600],"23":[1086,1448],"24":[1240,2200],"25":[1238,2200],"26":[941,1672],"27":[1086,1448],"28":[1650,2200],"29":[1086,1448],"30":[1240,2200],"31":[1240,2200],"32":[900,1600],"33":[900,1600],"34":[1238,2200],"35":[1650,2200],"36":[1650,2200],"37":[1536,1024],"38":[941,1671],"39":[960,1280],"40":[1280,1280],"41":[720,1280],"5198":[1157,1536],"5199":[1157,1536],"5200":[1157,1536],"5201":[1157,1536],"5202":[1157,1536],"5228":[864,1536],"5229":[864,1536],"5230":[1157,1536],"5234":[1157,1536],"5235":[1157,1536],"5236":[1157,1536],"5237":[1157,1536],"5238":[1157,1536],"5239":[1152,1536],"5240":[1536,1152],"5241":[865,1536],"5242":[865,1536],"5243":[865,1536],"nfc-black":[1125,2000],"nfc-white":[1125,2000]};
 function setPhotoDimensions(image,id,catalog=false){const dimensions=catalog&&catalogLandscape[id]?[1536,1024]:imageDimensions[id];if(dimensions){image.width=dimensions[0];image.height=dimensions[1];}}
 function workPhotoPath(id,hd=false){
  const [small,full]=imageWidths[id];
- return './media/'+(hd||small===full?'hd/':'thumb/')+'work-'+id+'.webp?v='+(id==='24'?21:id==='30'?20:16);
+ return './media/'+(hd||small===full?'hd/':'thumb/')+'work-'+id+'.webp?v='+(id==='24'?21:id==='30'?20:26);
 }
 function workSources(id){const [w,hd]=imageWidths[id];return w===hd?`${workPhotoPath(id,true)} ${hd}w`:`${workPhotoPath(id)} ${w}w, ${workPhotoPath(id,true)} ${hd}w`;}
 // Separate full-frame landscape photography for products requiring a wider composition.
 const catalogLandscape={"01":[1100,1536],"12":[1100,1536],"23":[1100,1536],"29":[1100,1536],"plotter":[1100,1536]};
 function catalogPath(id,hd=false){return catalogLandscape[id]?'./media/'+(hd?'hd/':'')+'catalog-'+id+'.webp?v='+(id==='plotter'?10:['01','29'].includes(id)?6:5):workPhotoPath(id,hd)}
 function catalogSources(id){if(!catalogLandscape[id])return workSources(id);const [w,hd]=catalogLandscape[id];return w===hd?`${catalogPath(id,true)} ${hd}w`:`${catalogPath(id)} ${w}w, ${catalogPath(id,true)} ${hd}w`}
-const categories = {poly:'Полиграфия',brand:'Брендирование',gift:'Сувениры и награды',ad:'Таблички и реклама'};
-const orderCategory = {poly:'Полиграфия',brand:'Брендирование',gift:'Сувениры и награды',ad:'Реклама и интерьер'};
+const categories = {poly:'Полиграфия',brand:'Брендирование',gift:'Сувениры и награды',ad:'Реклама и интерьер',sign:'QR/NFC и таблички',pack:'Упаковка'};
+const orderCategory = {poly:'Полиграфия',brand:'Брендирование',gift:'Сувениры и награды',ad:'Реклама и интерьер',sign:'Реклама и интерьер',pack:'Полиграфия'};
 const canAnimate=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const revealObserver=canAnimate&&'IntersectionObserver' in window?new IntersectionObserver(entries=>{
  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}});
@@ -164,7 +363,7 @@ copyTopic.addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(orderTopic);copyStatus.textContent='Тема скопирована. Вставьте её в выбранном приложении.'}
  catch{copyStatus.textContent='Не удалось скопировать автоматически. Вы можете выделить тему и скопировать её вручную.'}
 });
-function openWork(w){chosenWork=w;const i=document.getElementById('work-image');setPhotoDimensions(i,w.id);i.src=workPhotoPath(w.id,true);i.removeAttribute('srcset');i.removeAttribute('sizes');i.decoding='async';i.alt=w.title;document.getElementById('work-title').textContent=w.title;document.getElementById('work-category').textContent=categories[w.category];const original=document.getElementById('work-original-link');document.getElementById('work-retouch-note').hidden=!retouchedWorks.has(w.id);if(originalFiles[w.id])original.href=originalPath(w.id);workDialog.showModal();}
+function openWork(w){chosenWork=w;const i=document.getElementById('work-image');setPhotoDimensions(i,w.id);i.src=workPhotoPath(w.id,true);i.removeAttribute('srcset');i.removeAttribute('sizes');i.decoding='async';i.alt=w.title;document.getElementById('work-title').textContent=w.title;document.getElementById('work-category').textContent=categories[w.category];const original=document.getElementById('work-original-link');document.getElementById('work-retouch-note').hidden=!retouchedWorks.has(w.id);if(originalFiles[w.id]){original.href=originalPath(w.id);original.hidden=false}else{original.hidden=true;original.removeAttribute('href')}workDialog.showModal();}
 document.getElementById('similar-order').addEventListener('click',()=>{if(!chosenWork)return;workDialog.close();openContact(orderCategory[chosenWork.category],'Хочу обсудить похожий заказ: '+chosenWork.title+'.')});
 document.querySelectorAll('dialog').forEach(d=>{d.querySelector('[data-close]').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});d.addEventListener('close',()=>{if(!contact.open&&!workDialog.open)document.body.style.overflow=''});});
 const observer=new MutationObserver(()=>{document.body.style.overflow=contact.open||workDialog.open?'hidden':''});observer.observe(contact,{attributes:true,attributeFilter:['open']});observer.observe(workDialog,{attributes:true,attributeFilter:['open']});
