@@ -36,50 +36,36 @@ window.addEventListener('resize',()=>{if(visible()!==lastVisible){lastVisible=vi
 viewport.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(index+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(index-1)}});
 render();
 
-/* Web Animations API gives a measurable, replayable entrance independent of hash scroll timing. */
-const mountain=section.querySelector('.alfa-reviews-mountain img');
-const heading=section.querySelector('.alfa-reviews-heading');
+/* Reproducible CSS animation. Motion remains visible while image and cards fly in. */
 const replay=section.querySelector('.alfa-review-replay');
-let animations=[],seen=false,loading=false,lastStart=-99999;
-function stopAnimations(){for(const a of animations){try{a.cancel()}catch{}}animations=[]}
-async function runEntrance(force=false){
- if(reduce||!mountain||!heading)return;
- if(!force&&performance.now()-lastStart<1700)return;
- if(loading&&!force)return;
- loading=true;
- // Image is eagerly loaded, and decode() prevents invisible entrance frames.
- if(mountain.decode){try{await Promise.race([mountain.decode(),new Promise(resolve=>setTimeout(resolve,2000))])}catch{}}
- loading=false;
- if(reduce)return;
- stopAnimations();lastStart=performance.now();
- const ease='cubic-bezier(.16,.84,.18,1)';
- animations.push(mountain.animate([
-   {transform:'translate3d(35%,55%,0) scale(.84)',opacity:0,filter:'blur(8px) contrast(1.035)'},
-   {transform:'translate3d(0,0,0) scale(1)',opacity:.98,filter:'blur(0px) contrast(1.035)'}
- ],{duration:1900,easing:ease,fill:'none'}));
- animations.push(heading.animate([
-   {transform:'translate3d(-44px,14px,0)',opacity:0},
-   {transform:'translate3d(0,0,0)',opacity:1}
- ],{duration:830,delay:170,easing:ease,fill:'none'}));
- cards.forEach((card,i)=>animations.push(card.animate([
-   {transform:'translate3d(0,100px,0) scale(.93)',opacity:0},
-   {transform:'translate3d(0,0,0) scale(1)',opacity:1}
- ],{duration:910,delay:550+i*145,easing:ease,fill:'none'})));
+let hasEntered=false,completedTimer=null,lastPlayed=0;
+function playReviews(force=false){
+ if(reduce&&!force)return;
+ if(!force&&performance.now()-lastPlayed<1200)return;
+ lastPlayed=performance.now();
+ if(completedTimer)clearTimeout(completedTimer);
+ // Removing the class, forcing layout, and restoring it reliably restarts CSS keyframes.
+ section.classList.remove('reviews-playing');
+ void section.offsetWidth;
+ section.classList.add('reviews-playing');
  section.dataset.reviewMotion='playing';
- Promise.allSettled(animations.map(a=>a.finished)).then(()=>{section.dataset.reviewMotion='played'});
+ completedTimer=setTimeout(()=>{
+   section.classList.remove('reviews-playing');
+   section.dataset.reviewMotion='complete';
+ },3600);
 }
-if(replay)replay.addEventListener('click',()=>runEntrance(true));
+if(replay)replay.addEventListener('click',()=>playReviews(true));
 if('IntersectionObserver'in window){
  const io=new IntersectionObserver(entries=>{
    for(const entry of entries){
-     if(entry.isIntersecting&&entry.intersectionRatio>=.12&&!seen){seen=true;runEntrance()}
-     if(!entry.isIntersecting)seen=false;
+     if(entry.isIntersecting&&entry.intersectionRatio>=.12&&!hasEntered){hasEntered=true;playReviews()}
+     else if(!entry.isIntersecting){hasEntered=false;}
    }
  },{threshold:[0,.12,.3]});
  io.observe(section);
-}else runEntrance();
+}else playReviews();
 const navReviews=document.querySelector('a.nav-reviews[href="#reviews"]');
-if(navReviews)navReviews.addEventListener('click',()=>setTimeout(()=>runEntrance(true),380));
-window.addEventListener('hashchange',()=>{if(location.hash==='#reviews')setTimeout(()=>runEntrance(true),350)});
-if(location.hash==='#reviews')setTimeout(()=>runEntrance(true),460);
+if(navReviews)navReviews.addEventListener('click',()=>setTimeout(()=>playReviews(true),420));
+window.addEventListener('hashchange',()=>{if(location.hash==='#reviews')setTimeout(()=>playReviews(true),400)});
+if(location.hash==='#reviews')setTimeout(()=>playReviews(true),480);
 })();
