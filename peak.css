@@ -1,0 +1,70 @@
+/* ALFA PRINT / Summit — isolated overlay for the contact mountain. */
+.contact-finale-main .contact-summit {
+  position:absolute; z-index:4; left:var(--summit-x,70%); top:var(--summit-y,0px);
+  pointer-events:none; display:flex; align-items:flex-start;
+  color:#fff; min-width:0; transform:translateY(-7px);
+}
+.contact-summit .summit-dot{
+  display:block; flex:none; width:10px; height:10px; border-radius:50%;
+  background:#e52332; border:2px solid #fff; margin-top:1px;
+  box-shadow:0 0 0 4px #e5233240, 0 0 16px #e5233299;
+}
+.contact-summit .summit-rule{
+  display:block; flex:0 0 clamp(38px,7vw,100px);
+  height:1px; background:linear-gradient(90deg,#ebedf0 0%,#a8a8a8 100%);
+  margin-top:5px; transform-origin:left center;
+}
+.contact-summit .summit-label{
+  display:flex; flex-direction:column; gap:6px; flex:none;
+  max-width:min(225px,18vw); margin:-10px 0 0 14px;
+  text-shadow:0 2px 15px #000b;
+}
+.contact-summit .summit-label strong{
+  color:#fff; font-family:Georgia,'Times New Roman',serif; font-style:italic;
+  font-weight:650; font-size:clamp(1.05rem,1.55vw,1.6rem);
+  letter-spacing:-.025em; line-height:1.13;
+}
+.contact-summit .summit-label span{
+  color:#e4e0de; font-size:clamp(.72rem,.93vw,.93rem);
+  line-height:1.43; font-weight:450;
+}
+.contact-finale-main .contact-mountain img{
+  image-rendering:auto; object-fit:contain; transform:translateZ(0);
+}
+@media (min-width:761px) and (max-width:1100px){
+  .contact-summit .summit-rule{flex-basis:clamp(24px,4vw,52px)}
+  .contact-summit .summit-label{max-width:clamp(126px,19vw,196px);margin-left:9px}
+  .contact-summit .summit-label strong{font-size:clamp(1rem,1.65vw,1.3rem)}
+  .contact-summit .summit-label span{font-size:clamp(.68rem,1.14vw,.83rem)}
+}
+@media (max-width:760px){
+  .contact-finale-main .contact-summit{transform:none;display:block}
+  .contact-summit .summit-dot{position:relative;margin:0;width:9px;height:9px;z-index:1}
+  .contact-summit .summit-rule{
+    position:absolute;right:9px;top:4px;width:clamp(35px,13vw,60px);
+    margin:0;transform-origin:right center;
+  }
+  .contact-summit .summit-label{
+    position:absolute;right:10px;top:16px;margin:0;
+    width:clamp(128px,48vw,198px);max-width:calc(100vw - 42px);
+    gap:4px;text-align:right;
+  }
+  .contact-summit .summit-label strong{font-size:clamp(.98rem,4.8vw,1.2rem)}
+  .contact-summit .summit-label span{font-size:clamp(.68rem,2.9vw,.82rem);line-height:1.34}
+}
+@media (prefers-reduced-motion:no-preference){
+  .contact-finale-main.peak-ready:not(.peak-in) .summit-dot{opacity:0;transform:scale(0)}
+  .contact-finale-main.peak-ready:not(.peak-in) .summit-rule{opacity:0;transform:scaleX(0)}
+  .contact-finale-main.peak-ready:not(.peak-in) .summit-label strong,
+  .contact-finale-main.peak-ready:not(.peak-in) .summit-label span{opacity:0;transform:translateY(15px)}
+  .contact-finale-main.peak-in .summit-dot{animation:alfa-summit-dot .5s cubic-bezier(.17,.8,.24,1.2) .72s both}
+  .contact-finale-main.peak-in .summit-rule{animation:alfa-summit-rule .65s cubic-bezier(.17,.75,.22,1) .97s both}
+  .contact-finale-main.peak-in .summit-label strong{animation:alfa-summit-text .68s cubic-bezier(.2,.8,.2,1) 1.38s both}
+  .contact-finale-main.peak-in .summit-label span{animation:alfa-summit-text .72s cubic-bezier(.2,.8,.2,1) 1.57s both}
+}
+@keyframes alfa-summit-dot{0%{opacity:0;transform:scale(0)}70%{opacity:1;transform:scale(1.35)}100%{opacity:1;transform:scale(1)}}
+@keyframes alfa-summit-rule{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes alfa-summit-text{from{opacity:0;transform:translateY(15px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){
+  .contact-summit *, .contact-summit{animation:none!important;transition:none!important}
+}
