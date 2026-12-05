@@ -66,3 +66,13 @@
 @media(min-width:651px) and (max-width:980px){.alfa-reviews-mountain img{object-position:center 34%}.alfa-review-card{padding:21px}.alfa-review-rating{width:100%;margin-left:57px}}
 @media(max-width:650px){.alfa-reviews-panel{padding:26px 18px 22px}.alfa-reviews-mountain img{object-position:55% 22%;transform:translate3d(0,32%,0) scale(1.37)}.alfa-reviews-mountain:after{background:linear-gradient(180deg,#111c 0%,#1115 32%,#111e 70%,#111 100%)}.alfa-reviews-head{display:block}.alfa-reviews-head .alfa-review-controls{justify-content:flex-end;margin-top:18px}.alfa-review-card{padding:22px;min-height:320px}.alfa-review-rating{margin-left:auto}.alfa-reviews-shown .alfa-reviews-mountain img{animation-duration:1.4s}.alfa-review-footer{gap:12px}.alfa-review-footer a{width:100%}}
 @media(prefers-reduced-motion:reduce){.alfa-reviews-shown .alfa-reviews-mountain img,.alfa-reviews-shown .alfa-reviews-head>div:first-child,.alfa-reviews-shown .alfa-reviews-head .alfa-review-controls,.alfa-reviews-shown .alfa-review-card{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}.alfa-reviews .alfa-review-card{opacity:1!important;transform:none!important}.alfa-reviews-mountain img{opacity:1!important;transform:none!important;filter:brightness(.63)!important}.alfa-reviews-head>div:first-child,.alfa-reviews-head .alfa-review-controls{opacity:1!important;transform:none!important}}
+
+/* Reviews v3 reliability: content is server-rendered, JS only enhances carousel and motion. */
+.alfa-reviews{scroll-margin-top:30px}
+.alfa-reviews:not(.alfa-reviews-prepared) .alfa-review-card{opacity:1!important;transform:none!important;animation:none!important}
+.alfa-reviews:not(.alfa-reviews-prepared) .alfa-reviews-head>div:first-child,.alfa-reviews:not(.alfa-reviews-prepared) .alfa-review-controls{opacity:1!important;transform:none!important}
+.alfa-reviews:not(.alfa-reviews-prepared) .alfa-reviews-mountain img{opacity:1!important;transform:none!important;filter:brightness(.63)}
+.alfa-reviews .alfa-review-rating{display:inline-flex!important;visibility:visible!important;color:#ffbd42!important;opacity:1!important;font-size:1.04rem!important;font-weight:800;letter-spacing:1px}
+.alfa-reviews-prepared .alfa-review-card{opacity:0;transform:translateY(75px) scale(.94)}
+.alfa-reviews-prepared .alfa-reviews-shown .alfa-review-card{animation:alfa-review-pop .85s cubic-bezier(.17,.84,.21,1) both;animation-delay:calc(.66s + var(--review-delay,0ms))}
+@media (max-width:650px){.alfa-review-person{align-items:flex-start}.alfa-review-rating{width:100%;margin-left:57px!important;margin-top:3px}}
