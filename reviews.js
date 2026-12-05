@@ -1,21 +1,45 @@
-
 (()=>{'use strict';
 const section=document.querySelector('#reviews');if(!section)return;
-const source='https://yandex.com/maps/org/alfa/147173314874/reviews/';
-/* Reviewed against the public Yandex Maps business listing on 5 Dec 2026.
-   Summaries are editorial paraphrases, not purported verbatim quotations.
-   Individual star ratings could not be verified in the publicly fetched text. Five-star graphic is a decorative styling choice for the featured positive reviews, not a claim about their individual Yandex rating. */
-const reviews=[{"name":"Асият Гелястанова","summary":"Отмечает отзывчивость сотрудников, терпеливое отношение к правкам и то, что заказы всегда выполняются быстро и качественно."},{"name":"Джамиля","summary":"Срочно заказала флаеры, буклеты, блокноты и ручки к мероприятию. Команда учла все правки, сделала заказ вовремя и точно передала цвета."},{"name":"Алина А.","summary":"Не первый раз обращается в Альфа Принт. Отмечает профессионализм команды, оперативную работу и отличный результат даже без подробного технического задания."},{"name":"Залим Бекулов","summary":"Дизайн, согласование макета и изготовление 50 экземпляров за один день. Автор особо отметил оперативность и сервис."},{"name":"Мадина Чеченова","summary":"Заказывала наклейки, шоколадки и ленты. Осталась довольна скоростью работы, общением и помощью дизайнера."},{"name":"Анжела Жеттеева","summary":"Заказывала меню и визитки с дизайном в короткие сроки. Подчеркнула качество продукции и внимательное обслуживание."}];
-const track=section.querySelector('.alfa-review-track'),counter=section.querySelector('.alfa-review-counter');
-if(!track.children.length) reviews.forEach((r,i)=>{const card=document.createElement('article');card.className='alfa-review-card';card.style.setProperty('--review-delay',(i*110)+'ms');const initials=r.name.trim().slice(0,1).toUpperCase();const person=document.createElement('div');person.className='alfa-review-person';const av=document.createElement('span');av.className='alfa-review-avatar';av.textContent=initials;const who=document.createElement('div');const author=document.createElement('div');author.className='alfa-review-author';author.textContent=r.name;const subtitle=document.createElement('div');subtitle.className='alfa-review-source';subtitle.textContent='Отзыв на Яндекс Картах';who.append(author,subtitle);const rating=document.createElement('span');rating.className='alfa-review-rating';rating.textContent='★★★★★';rating.setAttribute('aria-label','Положительный отзыв; индивидуальная оценка автора не подтверждена');rating.title='Оформление подборки положительных отзывов, не подтверждённая оценка автора';person.append(av,who,rating);const paragraph=document.createElement('p');paragraph.className='alfa-review-summary';paragraph.textContent=r.summary;const link=document.createElement('a');link.href=source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Читать оригинал на Яндексе ↗';card.append(person,paragraph,link);track.append(card)});
-let index=0;
-function perView(){return innerWidth<=650?1:innerWidth<=980?2:3}
-function update(){const per=perView(),max=Math.max(0,reviews.length-per);index=Math.min(index,max);const first=track.firstElementChild;if(!first)return;const gap=parseFloat(getComputedStyle(track).gap)||0;track.style.transform='translateX(-'+(index*(first.getBoundingClientRect().width+gap))+'px)';counter.textContent=(index+1)+'–'+Math.min(index+per,reviews.length)+' / '+reviews.length;section.querySelector('[data-review-prev]').disabled=index===0;section.querySelector('[data-review-next]').disabled=index===max}
-section.querySelector('[data-review-prev]').addEventListener('click',()=>{index=Math.max(0,index-1);update()});
-section.querySelector('[data-review-next]').addEventListener('click',()=>{index=Math.min(reviews.length-perView(),index+1);update()});
-window.addEventListener('resize',update,{passive:true});update();
-section.classList.add('alfa-reviews-prepared');
-if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){section.querySelector('.alfa-reviews-panel').classList.add('alfa-reviews-shown');obs.disconnect()}},{threshold:0.06,rootMargin:'0px 0px -8% 0px'});obs.observe(section)}
-else section.querySelector('.alfa-reviews-panel').classList.add('alfa-reviews-shown');
-if(location.hash==='#reviews') requestAnimationFrame(()=>{section.scrollIntoView({block:'start'});section.querySelector('.alfa-reviews-panel').classList.add('alfa-reviews-shown')});
+const viewport=section.querySelector('.alfa-review-viewport');
+const cards=Array.from(section.querySelectorAll('.alfa-review-card'));
+const prev=section.querySelector('[data-review-prev]');
+const next=section.querySelector('[data-review-next]');
+const counter=section.querySelector('.alfa-review-counter');
+const dots=section.querySelector('.alfa-review-dots');
+if(!viewport||!cards.length||!prev||!next)return;
+let index=0,raf=0;
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const visible=()=>window.innerWidth<=640?1:window.innerWidth<=1000?2:3;
+const maxIndex=()=>Math.max(0,cards.length-visible());
+const gap=()=>parseFloat(getComputedStyle(section.querySelector('.alfa-review-track')).gap)||0;
+const step=()=>cards[0].getBoundingClientRect().width+gap();
+function render(){
+  const limit=maxIndex();index=Math.min(index,limit);
+  prev.disabled=index===0;next.disabled=index===limit;
+  counter.textContent=(index+1)+'–'+Math.min(cards.length,index+visible())+' / '+cards.length;
+  dots.replaceChildren();
+  for(let i=0;i<=limit;i++){
+    const dot=document.createElement('button');dot.type='button';
+    dot.setAttribute('aria-label','Показать отзыв '+(i+1));
+    dot.setAttribute('aria-current',String(i===index));
+    dot.addEventListener('click',()=>go(i));dots.append(dot);
+  }
+}
+function go(to){index=Math.max(0,Math.min(maxIndex(),to));viewport.scrollTo({left:Math.round(index*step()),behavior:reduce?'instant':'smooth'});render()}
+prev.addEventListener('click',()=>go(index-1));next.addEventListener('click',()=>go(index+1));
+viewport.addEventListener('scroll',()=>{
+ if(raf)cancelAnimationFrame(raf);
+ raf=requestAnimationFrame(()=>{const n=Math.min(maxIndex(),Math.max(0,Math.round(viewport.scrollLeft/Math.max(1,step()))));if(n!==index){index=n;render()}})
+},{passive:true});
+let lastVisible=visible();
+window.addEventListener('resize',()=>{if(visible()!==lastVisible){lastVisible=visible();go(Math.min(index,maxIndex()))}else render()},{passive:true});
+viewport.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(index+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(index-1)}});
+render();
+if(reduce){section.classList.add('reviews-inview');return}
+section.classList.add('reviews-prep');
+let shown=false;const show=()=>{if(shown)return;shown=true;requestAnimationFrame(()=>requestAnimationFrame(()=>section.classList.add('reviews-inview')))};
+if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){obs.disconnect();show()}},{threshold:.08,rootMargin:'0px 0px -5% 0px'});obs.observe(section)}
+else show();
+if(location.hash==='#reviews')setTimeout(show,170);
+window.addEventListener('pageshow',()=>{if(location.hash==='#reviews')show()},{once:true});
 })();
