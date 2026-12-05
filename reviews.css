@@ -69,3 +69,19 @@
 @media (min-width:641px) and (max-width:1000px){.alfa-reviews-mountain img{top:-12%;right:-6%;width:81%}}
 @media (max-width:640px){.alfa-reviews-mountain img{top:-4%;right:-33%;width:128%;opacity:.85}}
 @keyframes alfa-peak-entry{0%{opacity:0;transform:translate3d(0,55%,0) scale(.93)}70%{opacity:.94}100%{opacity:.94;transform:translate3d(0,0,0) scale(1)}}
+
+/* High-detail source illustration: keep the summit inside the panel, no upscaled thumbnails. */
+.alfa-reviews-mountain img{
+  top:-1%; right:1.5%; width:min(58%,780px); height:auto;
+  aspect-ratio:736/780; max-width:none; image-rendering:auto; object-fit:contain;
+  filter:contrast(1.035); opacity:.98; mix-blend-mode:screen;
+}
+.alfa-reviews-mountain:after{background:linear-gradient(180deg,#10101010 0%,#1010101f 32%,#1010109c 69%,#101010 100%),linear-gradient(90deg,#101010d4 0%,transparent 58%)}
+.alfa-review-replay{width:45px;height:45px;border:1px solid #ffffff48;border-radius:12px;background:#19191990;color:#fff;cursor:pointer;font-size:23px;display:grid;place-items:center;transition:background .22s}
+.alfa-review-replay:hover{background:#e52332}
+.alfa-review-replay:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(min-width:641px) and (max-width:1000px){.alfa-reviews-mountain img{top:0;right:-12%;width:79%;}.alfa-review-replay{width:42px;height:42px}}
+@media(max-width:640px){.alfa-reviews-mountain img{top:-3%;right:-30%;width:125%;opacity:.94}.alfa-reviews-mountain:after{background:linear-gradient(180deg,#10101024 0%,#10101072 37%,#101010e8 74%,#101010 100%)}.alfa-review-replay{width:39px;height:39px}}
+@media(prefers-reduced-motion:no-preference){.alfa-reviews-mountain{animation:alfa-reviews-ambient 10s ease-in-out infinite}}
+@keyframes alfa-reviews-ambient{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media(prefers-reduced-motion:reduce){.alfa-reviews-mountain{animation:none!important}}
