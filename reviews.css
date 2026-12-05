@@ -63,3 +63,9 @@
 .alfa-reviews-header{padding-top:10px}
 .alfa-reviews-panel{overflow:hidden}
 @media (max-width:640px){.alfa-reviews-heading>p{max-width:100%;padding-right:0}.alfa-reviews-header{min-height:300px;padding-bottom:24px}}
+
+/* Use the user's uploaded black-and-white mountain illustration, not the contacts photo. */
+.alfa-reviews-mountain img{top:-22%;right:1%;width:min(68%,780px);aspect-ratio:260/279;object-fit:contain;filter:contrast(1.08);opacity:.94}
+@media (min-width:641px) and (max-width:1000px){.alfa-reviews-mountain img{top:-12%;right:-6%;width:81%}}
+@media (max-width:640px){.alfa-reviews-mountain img{top:-4%;right:-33%;width:128%;opacity:.85}}
+@keyframes alfa-peak-entry{0%{opacity:0;transform:translate3d(0,55%,0) scale(.93)}70%{opacity:.94}100%{opacity:.94;transform:translate3d(0,0,0) scale(1)}}
