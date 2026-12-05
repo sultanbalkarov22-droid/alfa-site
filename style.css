@@ -110,3 +110,10 @@
   .hero-editorial .hero-text .motion-reveal.will-reveal.is-visible,.hero-editorial .hero-art.will-reveal.is-visible{transform:translate(0,0)}
  }
 }
+
+/* Mountain expresses ALFA PRINT's ambition to lead in quality. */
+.contact-finale-main .contact-peak-line{position:relative;z-index:1;align-self:flex-start;max-width:min(420px,65%);margin:-8px 0 0;color:#e5e5e5;font-size:clamp(.88rem,1.3vw,1.08rem);line-height:1.55;text-shadow:0 2px 12px #000b}
+.contact-peak-line strong{display:block;color:#fff;font-size:clamp(1.05rem,1.65vw,1.32rem);font-weight:850;letter-spacing:-.02em}
+.contact-peak-line span{display:block;color:#c9c9c9}
+@media(max-width:760px){.contact-finale-main .contact-peak-line{max-width:95%;margin:0 0 3px;line-height:1.4}.contact-peak-line strong{font-size:1.1rem}.contact-peak-line span{font-size:.85rem}}
+@media(prefers-reduced-motion:no-preference){.contact-finale-main.will-reveal .contact-peak-line{opacity:0;transform:translateY(17px);transition:opacity .65s var(--ease) .2s,transform .65s var(--ease) .2s}.contact-finale-main.will-reveal.is-visible .contact-peak-line,.contact-finale-main.will-reveal:focus-within .contact-peak-line{opacity:1;transform:none}}
