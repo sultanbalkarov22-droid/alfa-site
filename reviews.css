@@ -1,0 +1,36 @@
+
+/* Isolated client reviews showcase; original site styles remain unchanged. */
+.alfa-reviews{padding:clamp(48px,7vw,100px) var(--shell);color:#fff}
+.alfa-reviews-panel{position:relative;isolation:isolate;overflow:hidden;border-radius:clamp(24px,3vw,42px);background:#121212;box-shadow:0 20px 70px #00000014;padding:clamp(26px,5vw,70px);min-height:510px}
+.alfa-reviews-panel:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#121212 3%,#12121235 35%,#121212 75%),url("./media/feature/mountain.webp?v=22") center 24%/cover no-repeat;opacity:.76;transform:translateY(17%) scale(1.09);transition:transform 1.5s cubic-bezier(.15,.7,.2,1),opacity 1.1s}
+.alfa-reviews-panel.alfa-reviews-shown:before{transform:translateY(0) scale(1.02);opacity:1}
+.alfa-reviews-panel:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0909099e,transparent 90%);pointer-events:none}
+.alfa-reviews-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:clamp(32px,5vw,65px)}
+.alfa-reviews-kicker{display:flex;align-items:center;gap:9px;font-size:.74rem;letter-spacing:.13em;font-weight:800;text-transform:uppercase;color:#fff9}
+.alfa-reviews-kicker:before{content:"";width:23px;height:2px;background:#d51b30}
+.alfa-reviews h2{font-size:clamp(2rem,4.8vw,4.8rem);line-height:1.04;letter-spacing:-.055em;max-width:680px;margin:17px 0 0;color:#fff}
+.alfa-reviews h2 em{font-style:normal;color:#e52332}
+.alfa-review-controls{display:flex;gap:10px;flex-shrink:0}
+.alfa-review-arrow{width:46px;height:46px;border:1px solid #ffffff66;background:#161616ad;border-radius:13px;color:#fff;cursor:pointer;font-size:23px;transition:background .2s,transform .2s}
+.alfa-review-arrow:hover{background:#e52332;transform:translateY(-2px)}
+.alfa-review-viewport{overflow:hidden}
+.alfa-review-track{display:flex;gap:18px;transition:transform .65s cubic-bezier(.2,.7,.25,1);will-change:transform}
+.alfa-review-card{box-sizing:border-box;flex:0 0 calc((100% - 36px)/3);min-width:0;display:flex;flex-direction:column;min-height:290px;padding:clamp(21px,2.4vw,31px);border:1px solid #ffffff28;border-radius:24px;background:linear-gradient(140deg,#252525ed,#111111e8);backdrop-filter:blur(8px);opacity:0;transform:translateY(32px);transition:opacity .65s ease,transform .65s ease,border .2s}
+.alfa-reviews-shown .alfa-review-card{opacity:1;transform:translateY(0)}
+.alfa-reviews-shown .alfa-review-card:nth-child(2){transition-delay:.12s}
+.alfa-reviews-shown .alfa-review-card:nth-child(3){transition-delay:.24s}
+.alfa-review-card:hover{border-color:#e523327a}
+.alfa-review-person{display:flex;align-items:center;gap:12px}
+.alfa-review-avatar{height:45px;width:45px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:#e52332;color:white;font-size:1.1rem;font-weight:850}
+.alfa-review-author{font-size:.98rem;font-weight:800;line-height:1.25;color:#fff}
+.alfa-review-source{font-size:.72rem;color:#b9b9b9;margin-top:3px}
+.alfa-review-summary{font-size:clamp(.94rem,1.05vw,1.08rem);color:#e8e8e8;line-height:1.65;margin:27px 0 28px;flex:1}
+.alfa-review-card a{color:#fff;font-size:.8rem;font-weight:800;text-decoration:none}
+.alfa-review-card a span{color:#e52332;margin-left:7px}
+.alfa-review-footer{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-top:24px;flex-wrap:wrap}
+.alfa-review-footer p{margin:0;color:#ddd;font-size:.76rem}
+.alfa-review-footer a{color:#fff;font-size:.84rem;text-decoration:underline;text-underline-offset:4px}
+.alfa-review-counter{font-variant-numeric:tabular-nums;color:#ffffffb8;font-size:.8rem}
+@media(max-width:980px){.alfa-review-card{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:650px){.alfa-reviews{padding:45px var(--shell)}.alfa-reviews-panel{padding:27px 18px;border-radius:24px;min-height:unset}.alfa-reviews-head{align-items:flex-start;margin-bottom:26px}.alfa-reviews h2{font-size:clamp(2rem,8vw,3rem)}.alfa-review-controls{align-self:flex-end}.alfa-review-arrow{width:38px;height:38px;border-radius:11px}.alfa-review-card{flex-basis:100%;min-height:275px}.alfa-reviews-panel:before{background-position:center 25%}.alfa-review-footer{align-items:start}}
+@media(prefers-reduced-motion:reduce){.alfa-reviews-panel:before,.alfa-review-card,.alfa-review-track{transition:none!important;transform:none!important;opacity:1!important}}
