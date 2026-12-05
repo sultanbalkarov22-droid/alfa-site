@@ -98,3 +98,33 @@
   background:linear-gradient(180deg,#10101008 0%,#10101024 13%,#101010e8 34%,#101010 54%),linear-gradient(90deg,#10101055 0%,transparent 95%);
  }
 }
+
+/* Guaranteed replay: class-triggered keyframes on both mountain and review cards. */
+@keyframes alfap-peak-arrive{
+  0%{opacity:0;transform:translate3d(38%,70%,0) scale(.78);filter:blur(10px) contrast(1.035)}
+  60%{opacity:.94}
+  100%{opacity:.98;transform:translate3d(0,0,0) scale(1);filter:blur(0px) contrast(1.035)}
+}
+@keyframes alfap-review-arrive{
+  0%{opacity:0;transform:translate3d(0,125px,0) scale(.90)}
+  55%{opacity:.75}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes alfap-title-arrive{
+  0%{opacity:0;transform:translate3d(-44px,14px,0)}
+  100%{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes alfap-spin-replay{0%{rotate:0deg}100%{rotate:360deg}}
+.alfa-reviews.reviews-playing .alfa-reviews-mountain img{
+ animation:alfap-peak-arrive 2.65s cubic-bezier(.15,.83,.16,1) .06s both !important;
+}
+.alfa-reviews.reviews-playing .alfa-reviews-heading{
+ animation:alfap-title-arrive .95s cubic-bezier(.17,.8,.2,1) .15s both !important;
+}
+.alfa-reviews.reviews-playing .alfa-review-card{
+ animation:alfap-review-arrive 1.65s cubic-bezier(.17,.83,.17,1) both !important;
+ animation-delay:calc(.64s + var(--review-delay,0ms)) !important;
+}
+.alfa-reviews.reviews-playing .alfa-review-replay{
+ animation:alfap-spin-replay 1.9s cubic-bezier(.3,.1,.6,.95) .1s both !important;
+}
