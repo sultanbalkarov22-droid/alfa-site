@@ -13,9 +13,9 @@
     if(!width||!height)return;
     const right=parseFloat(metrics.right)||0;
     const left=main.clientWidth-right-width;
-    const top=metrics.top!=='auto'
-      ? (parseFloat(metrics.top)||main.clientHeight/2)-height/2
-      : main.clientHeight-(parseFloat(metrics.bottom)||0)-height;
+    const top=window.matchMedia('(max-width:760px)').matches
+      ? main.clientHeight-(parseFloat(metrics.bottom)||0)-height
+      : (parseFloat(metrics.top)||main.clientHeight/2)-height/2;
     const x=left+width*.495;
     const y=top+height*.067;
     marker.style.setProperty('--summit-x',Math.round(x)+'px');
